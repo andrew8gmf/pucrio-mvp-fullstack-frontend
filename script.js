@@ -26,7 +26,7 @@ async function fetchAndRenderTasks() {
         renderTasks(tasks);
     } catch (error) {
         console.error('Erro ao buscar tarefas:', error);
-        tasksContainer.innerHTML = '<p>Falha ao carregar as tarefas. Por favor, verifique a conexão com a API.</p>';
+        tasksContainer.innerHTML = '<p class="text-center text-danger">Falha ao carregar as tarefas. Por favor, verifique a conexão com a API.</p>';
     }
 }
 
@@ -74,7 +74,7 @@ async function fetchTaskForEdit(id) {
 function renderTasks(tasks) {
     tasksContainer.innerHTML = '';
     if (tasks.length === 0) {
-        tasksContainer.innerHTML = '<p>Nenhuma tarefa encontrada. Adicione uma nova!</p>';
+        tasksContainer.innerHTML = '<p class="text-center text-muted">Nenhuma tarefa encontrada. Adicione uma nova!</p>';
         return;
     }
 
@@ -86,17 +86,26 @@ function renderTasks(tasks) {
 
 function createTaskCard(task) {
     const card = document.createElement('div');
+    card.classList.add('col-md-4', 'mb-4');
+    const statusText = task.status === 'completed' ? 'Concluída' : 'Pendente';
     card.innerHTML = `
-        <div>
-            <h5>${task.title}</h5>
-            <p>${task.description || ''}</p>
-            <div>
-                <button onclick="fetchTaskForEdit(${task.id})">
-                    Editar
-                </button>
-                <button onclick="deleteTask(${task.id})">
-                    Excluir
-                </button>
+        <div class="card h-100 task-card ${task.status === 'completed' ? 'completed-task' : ''}">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">${task.title}</h5>
+                <p class="card-text">${task.description || ''}</p>
+                <div class="mt-auto pt-3 border-top">
+                    <span class="badge ${task.status === 'completed' ? 'bg-success' : 'bg-warning text-dark'}">
+                        ${statusText}
+                    </span>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-info me-2" onclick="fetchTaskForEdit(${task.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteTask(${task.id})">
+                            <i class="fas fa-trash-alt"></i> Excluir
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     `;
