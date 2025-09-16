@@ -1,10 +1,15 @@
+<!-- O DOCTYPE e a tag <html> definem o documento como HTML5 em português. -->
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
+    <!-- Metadados essenciais para a correta renderização e SEO. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PUC-Rio | MVP de Desenvolvimento Fullstack</title>
+
+    <!-- Fontes e Folhas de Estilo (CSS) -->
+    <!-- A ordem de importação é importante: fontes primeiro, depois frameworks e por último estilos customizados. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -16,30 +21,47 @@
 
 <body>
 
+    <!-- Cabeçalho da Aplicação -->
+    <!-- Contém o ícone principal e o botão para iniciar a criação de uma nova tarefa. -->
     <header class="text-center my-5">
         <div class="header-icon">
             <i class="fa-solid fa-list-check"></i>
         </div>
+        <!-- Este botão aciona a abertura do modal de criação de tarefa via JavaScript. -->
         <button class="btn btn-primary" id="openModalBtn">
             <i class="fas fa-plus-circle"></i> Adicionar Nova Tarefa
         </button>
     </header>
 
+    <!-- Conteúdo Principal -->
     <main class="container">
+        <!-- Container de Tarefas -->
+        <!-- Este elemento é o alvo do JavaScript para renderizar dinamicamente os cards de tarefas. -->
+        <!-- O conteúdo aqui dentro será preenchido pela função renderTasks() em script.js. -->
         <div id="tasks-container" class="row">
+            <!-- Os cards de tarefas serão inseridos aqui. -->
         </div>
     </main>
 
+    <!-- Modal para Criação e Edição de Tarefas -->
+    <!-- Este modal do Bootstrap é reutilizado tanto para criar quanto para editar tarefas. -->
+    <!-- A lógica de qual modo está ativo é controlada pelo script.js. -->
     <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
+                    <!-- O título do modal é alterado dinamicamente para "Criar Tarefa" ou "Editar Tarefa". -->
                     <h5 class="modal-title" id="taskModalLabel">Criar Tarefa</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body">
+                    <!-- Formulário de Tarefa -->
                     <form id="taskForm">
+                        <!-- Campo Oculto para o ID da Tarefa -->
+                        <!-- Este campo é crucial. Se ele tiver um valor, o script saberá que se trata de uma edição (PUT). -->
+                        <!-- Se estiver vazio, será uma criação (POST). -->
                         <input type="hidden" id="taskId">
+
                         <div class="mb-3">
                             <label for="taskTitle" class="form-label">Título</label>
                             <input type="text" class="form-control" id="taskTitle" required>
@@ -48,6 +70,10 @@
                             <label for="taskDescription" class="form-label">Descrição</label>
                             <textarea class="form-control" id="taskDescription" rows="3"></textarea>
                         </div>
+
+                        <!-- Campo de Status -->
+                        <!-- Este campo é ocultado pelo script ao criar uma nova tarefa, -->
+                        <!-- pois o status padrão é definido pelo backend. Ele só é visível durante a edição. -->
                         <div class="mb-3" id="status-field">
                             <label for="taskStatus" class="form-label">Status</label>
                             <select class="form-select" id="taskStatus">
@@ -59,14 +85,17 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <!-- O atributo "form" associa este botão ao formulário "taskForm", permitindo que ele acione o "submit". -->
                     <button type="submit" class="btn btn-primary" form="taskForm" id="submitBtn">Salvar Tarefa</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Scripts JavaScript -->
+    <!-- Bootstrap Bundle: Inclui Popper.js para dropdowns, tooltips e popovers. -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+    <!-- Script customizado da aplicação. Deve ser carregado por último. -->
     <script src="script.js"></script>
 </body>
 

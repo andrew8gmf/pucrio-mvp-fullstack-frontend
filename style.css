@@ -1,8 +1,11 @@
+/* --- Estilos Gerais --- */
+/* Define a aparência base da página, como a cor de fundo e a fonte principal. */
 body {
     background-color: #f0f2f5;
     font-family: 'Poppins', sans-serif;
 }
 
+/* --- Estilos do Cabeçalho --- */
 header {
     background-color: #ffffff;
     padding: 3rem 0;
@@ -16,6 +19,8 @@ header {
     margin-bottom: 1rem;
 }
 
+/* --- Estilos de Botões --- */
+/* Sobrescreve o estilo padrão do Bootstrap, criando uma identidade visual. */
 .btn-primary {
     background-color: #4a5568;
     border-color: #4a5568;
@@ -29,6 +34,8 @@ header {
     transform: translateY(-2px);
 }
 
+/* --- Estilos dos Cards de Tarefa --- */
+/* Sobrescreve o estilo padrão do Bootstrap, criando uma identidade visual. */
 .card {
     border: none;
     border-radius: 12px;
@@ -36,16 +43,20 @@ header {
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
+/* Efeito de elevação no card ao passar o mouse, indicando interatividade. */
 .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
+/* Estilo específico para tarefas concluídas. */
+/* Esta classe é adicionada dinamicamente pelo JavaScript. */
 .task-card.completed-task {
     background-color: #f3f9f3;
     border-left: 5px solid #28a745;
 }
 
+/* --- Estilos dos Badges de Status --- */
 .badge {
     padding: 0.5em 0.8em;
     font-size: 0.8em;
@@ -53,6 +64,8 @@ header {
     border-radius: 50px;
 }
 
+/* --- Media Query para Responsividade --- */
+/* Ajusta os estilos para telas menores, como as de dispositivos móveis. */
 @media (max-width: 768px) {
     .header-icon {
         font-size: 3rem;
